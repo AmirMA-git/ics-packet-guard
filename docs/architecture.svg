@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 290" width="1120" height="290" role="img" aria-label="OT-Sentinel ICS Inspection Architecture">
+  <rect width="1120" height="290" fill="#0B1014"/>
+  <rect x="0.5" y="0.5" width="1119" height="289" fill="none" stroke="#22303C"/>
+  <rect x="0" y="0" width="1120" height="3" fill="#00A8A8"/>
+
+  <text x="28" y="34" fill="#66E0E0" font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="1.6">OT-SENTINEL-ICS // PASSIVE PURDUE L0–L3 TELEMETRY PIPELINE</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(28,62)">
+    <rect width="230" height="175" fill="#10171E" stroke="#253645"/>
+    <text x="14" y="24" fill="#7C92A6" font-family="ui-monospace, monospace" font-size="10">01 // FIELD &amp; SPAN CAPTURE</text>
+    <text x="14" y="52" fill="#E4ECF2" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">PCAP / Mirror Port</text>
+    <text x="14" y="82" fill="#9FB2C4" font-family="ui-monospace, monospace" font-size="11">• Ethernet II + IPv4 + TCP</text>
+    <text x="14" y="104" fill="#9FB2C4" font-family="ui-monospace, monospace" font-size="11">• TCP/502 Modbus TCP</text>
+    <text x="14" y="126" fill="#9FB2C4" font-family="ui-monospace, monospace" font-size="11">• TCP/102 ISO-on-TCP</text>
+    <text x="14" y="152" fill="#00A8A8" font-family="ui-monospace, monospace" font-size="10.5">ZERO ACTIVE INJECTION</text>
+  </g>
+
+  <line x1="258" y1="150" x2="298" y2="150" stroke="#00A8A8" stroke-width="2"/>
+  <polygon points="298,145 308,150 298,155" fill="#00A8A8"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(308,62)">
+    <rect width="250" height="175" fill="#10171E" stroke="#00A8A8" stroke-width="1.4"/>
+    <text x="14" y="24" fill="#66E0E0" font-family="ui-monospace, monospace" font-size="10">02 // C++20 ZERO-DEP DPI</text>
+    <text x="14" y="52" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">Protocol Dissectors</text>
+    <text x="14" y="82" fill="#B8C8D6" font-family="ui-monospace, monospace" font-size="11">• MBAP Length &amp; FC Decode</text>
+    <text x="14" y="104" fill="#B8C8D6" font-family="ui-monospace, monospace" font-size="11">• TPKT / COTP / S7 (0x32)</text>
+    <text x="14" y="126" fill="#B8C8D6" font-family="ui-monospace, monospace" font-size="11">• Register &amp; Coil Targets</text>
+    <text x="14" y="152" fill="#D99B26" font-family="ui-monospace, monospace" font-size="10.5">MALFORMED FRAME GUARD</text>
+  </g>
+
+  <line x1="558" y1="150" x2="598" y2="150" stroke="#00A8A8" stroke-width="2"/>
+  <polygon points="598,145 608,150 598,155" fill="#00A8A8"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(608,62)">
+    <rect width="240" height="175" fill="#181214" stroke="#D94343" stroke-width="1.4"/>
+    <text x="14" y="24" fill="#FF8080" font-family="ui-monospace, monospace" font-size="10">03 // MITRE ATT&amp;CK ICS</text>
+    <text x="14" y="52" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">Policy Evaluation</text>
+    <text x="14" y="82" fill="#DFC4C4" font-family="ui-monospace, monospace" font-size="11">• T0855 Rogue ICS Write</text>
+    <text x="14" y="104" fill="#DFC4C4" font-family="ui-monospace, monospace" font-size="11">• T0836 Safety Reg Range</text>
+    <text x="14" y="126" fill="#DFC4C4" font-family="ui-monospace, monospace" font-size="11">• T0816 S7 PLC STOP (0x29)</text>
+    <text x="14" y="152" fill="#FF6B6B" font-family="ui-monospace, monospace" font-size="10.5">EWS ALLOWLIST ENFORCED</text>
+  </g>
+
+  <line x1="848" y1="150" x2="888" y2="150" stroke="#D94343" stroke-width="2"/>
+  <polygon points="888,145 898,150 888,155" fill="#D94343"/>
+
+  <!-- Stage 4 -->
+  <g transform="translate(898,62)">
+    <rect width="194" height="175" fill="#10171E" stroke="#253645"/>
+    <text x="14" y="24" fill="#7C92A6" font-family="ui-monospace, monospace" font-size="10">04 // OUTPUTS</text>
+    <text x="14" y="52" fill="#E4ECF2" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">CLI + SCADA HMI</text>
+    <text x="14" y="82" fill="#9FB2C4" font-family="ui-monospace, monospace" font-size="11">• Exit Code CI Gate</text>
+    <text x="14" y="104" fill="#9FB2C4" font-family="ui-monospace, monospace" font-size="11">• JSON SIEM Export</text>
+    <text x="14" y="126" fill="#9FB2C4" font-family="ui-monospace, monospace" font-size="11">• WinCC-Style HMI</text>
+    <text x="14" y="152" fill="#66E0E0" font-family="ui-monospace, monospace" font-size="10.5">OFFLINE READY</text>
+  </g>
+
+  <text x="28" y="268" fill="#5D7488" font-family="ui-monospace, monospace" font-size="10">AUTHORIZED DEFENSIVE MONITORING &amp; LAB RESEARCH ONLY · AMIR M. ALIMADADI (AM-ALIMADADI.COM)</text>
+</svg>

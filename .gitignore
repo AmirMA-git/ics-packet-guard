@@ -1,0 +1,4 @@
+ot-sentinel
+ot-sentinel.exe
+*.o
+__pycache__/
