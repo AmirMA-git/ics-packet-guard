@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 530" width="980" height="530" role="img" aria-label="ics-packet-guard — C++20 Modbus TCP &amp; Siemens S7comm CLI">
+  <defs>
+    <linearGradient id="termBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E1117"/>
+      <stop offset="100%" stop-color="#0A0C10"/>
+    </linearGradient>
+  </defs>
+  <rect width="980" height="530" rx="10" fill="url(#termBg)" stroke="#262E3D" stroke-width="1.2"/>
+  <path d="M 1 38 L 979 38" stroke="#1E2533" stroke-width="1"/>
+  <circle cx="20" cy="19" r="5" fill="#EF4444" opacity="0.85"/>
+  <circle cx="38" cy="19" r="5" fill="#F59E0B" opacity="0.85"/>
+  <circle cx="56" cy="19" r="5" fill="#10B981" opacity="0.85"/>
+  <text x="490" y="23" text-anchor="middle" fill="#8B96A8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">ics-packet-guard — C++20 Modbus TCP &amp; Siemens S7comm CLI</text>
+  <text x="20" y="66" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">$ ./ot-sentinel --pcap samples/substation_modbus_s7.pcap --allow-src 10.10.2.5 --strict</text>
+  <text x="20" y="92" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">========================================================================</text>
+  <text x="20" y="112" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve"> OT-SENTINEL ICS INSPECTION REPORT</text>
+  <text x="20" y="132" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">========================================================================</text>
+  <text x="20" y="152" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve"> Source PCAP    : samples/substation_modbus_s7.pcap</text>
+  <text x="20" y="172" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve"> Total Packets  : 6</text>
+  <text x="20" y="192" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve"> ICS Frames     : 6 (Modbus TCP: 4 | S7comm: 2 | Malformed: 1)</text>
+  <text x="20" y="212" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve"> Policy Alerts  : 4</text>
+  <text x="20" y="232" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">------------------------------------------------------------------------</text>
+  <text x="20" y="252" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">[CRITICAL] OT-0001 | T0855 | UNAUTHORIZED_ICS_WRITE</text>
+  <text x="20" y="272" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">           pkt=#4 10.10.9.44 -&gt; 10.10.1.10 (MODBUS_TCP)</text>
+  <text x="20" y="292" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">           Unauthorized MODBUS_TCP write (Write Single Register, addr=40012, val=1000) from non-allowlisted sour…</text>
+  <text x="20" y="312" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">[CRITICAL] OT-0002 | T0836 | SAFETY_REGISTER_MODIFICATION</text>
+  <text x="20" y="332" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">           pkt=#4 10.10.9.44 -&gt; 10.10.1.10 (MODBUS_TCP)</text>
+  <text x="20" y="352" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">           Write targeted safety-critical holding register 40012 (value=1000) on PLC 10.10.1.10</text>
+  <text x="20" y="372" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">[CRITICAL] OT-0003 | T0816 | S7COMM_PLC_STATE_CONTROL</text>
+  <text x="20" y="392" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">           pkt=#5 10.10.9.44 -&gt; 10.10.1.11 (S7COMM)</text>
+  <text x="20" y="412" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">           Critical Siemens S7 PLC control/STOP command (PLC STOP Command) issued from 10.10.9.44 -&gt; 10.10.1.11 …</text>
+  <text x="20" y="432" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">[    HIGH] OT-0004 | T0831 | ICS_PROTOCOL_MALFORMED_FRAME</text>
+  <text x="20" y="452" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">           pkt=#6 10.10.9.44 -&gt; 10.10.1.12 (MODBUS_TCP)</text>
+  <text x="20" y="472" fill="#D6DEE8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" xml:space="preserve">           MODBUS_TCP framing anomaly: Invalid MBAP Protocol ID</text>
+</svg>

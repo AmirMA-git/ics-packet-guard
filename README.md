@@ -24,6 +24,12 @@ Industrial control networks running Siemens SIMATIC PLCs (`TCP/102`) and Modicon
 
 ---
 
+## CLI Inspection Preview
+
+<p align="center">
+  <img src="docs/cli-preview.svg" alt="ICS Packet Guard CLI Output" width="100%" />
+</p>
+
 ## SCADA Telemetry Console Preview
 
 The repository includes an offline, zero-CDN HTML/CSS/JavaScript telemetry console (`hmi/`) modeled on industrial annunciator layouts. Operators can load any JSON telemetry file emitted by the CLI to inspect Purdue L1–L3 communication paths, alarm severity filters, and raw hexadecimal payloads.
