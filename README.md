@@ -8,15 +8,15 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-B66D77?style=flat-square" alt="MIT License" /></a>
 </p>
 
-**Passive, zero-dependency C++20 deep packet inspector for Industrial Control Systems (Modbus TCP & Siemens S7comm), pairing deterministic MITRE ATT&CK for ICS policy evaluation with an offline SCADA telemetry HMI.**
+Passive C++20 deep packet inspector for Modbus TCP and Siemens S7comm captures, with MITRE ATT&CK for ICS rule evaluation and an offline SCADA telemetry HMI.
 
 ---
 
-## Overview & Motivation
+## Background
 
-Industrial control networks running Siemens SIMATIC PLCs (`TCP/102`) and Modicon/Modbus controllers (`TCP/502`) are sensitive to active scanning and often operate inside air-gapped facilities where installing heavy runtime dependencies is impractical.
+Industrial networks running Siemens SIMATIC PLCs (`TCP/102`) and Modbus controllers (`TCP/502`) do not tolerate active probing, and air-gapped collector hosts rarely make it easy to ship third-party packet-capture dependencies.
 
-`ics-packet-guard` addresses this gap with a single-binary **C++20 passive inspection engine** that reads standard `libpcap` captures directly—requiring zero external packet-capture libraries or runtime packages—and outputs structured telemetry for SIEM ingestion or offline review in a control-room HMI.
+`ics-packet-guard` compiles to a single C++20 binary with no external libraries. It reads standard `libpcap` files directly, decodes Modbus TCP and S7comm frames, flags policy violations against an Engineering Workstation allowlist, and writes JSON telemetry for SIEM pipelines or the bundled offline HMI.
 
 <p align="center">
   <img src="docs/architecture.svg" alt="ICS Packet Guard Inspection Architecture" width="100%" />
@@ -30,9 +30,9 @@ Industrial control networks running Siemens SIMATIC PLCs (`TCP/102`) and Modicon
   <img src="docs/cli-preview.svg" alt="ICS Packet Guard CLI Output" width="100%" />
 </p>
 
-## SCADA Telemetry Console Preview
+## SCADA Telemetry Console
 
-The repository includes an offline, zero-CDN HTML/CSS/JavaScript telemetry console (`hmi/`) modeled on industrial annunciator layouts. Operators can load any JSON telemetry file emitted by the CLI to inspect Purdue L1–L3 communication paths, alarm severity filters, and raw hexadecimal payloads.
+`hmi/` contains a static, offline HTML/CSS/JS annunciator console with no external CDN requests. Load any JSON file emitted by `--json` to review Purdue L1–L3 paths, filter alerts by severity, and inspect raw payload bytes.
 
 <p align="center">
   <img src="docs/hmi-preview.png" alt="ICS Packet Guard SCADA Telemetry Console" width="100%" />
@@ -40,22 +40,21 @@ The repository includes an offline, zero-CDN HTML/CSS/JavaScript telemetry conso
 
 ---
 
-## Key Capabilities
+## Protocol & Rule Coverage
 
-| Layer | Implementation Details |
+| Layer | Details |
 | :--- | :--- |
-| **Native PCAP Dissector** | Parses libpcap global/packet headers (`Ethernet II → IPv4 → TCP`) in pure C++20 without `libpcap` headers, simplifying air-gapped Linux deployment. |
-| **Modbus TCP (`TCP/502`)** | Validates MBAP protocol IDs and declared lengths; decodes coils, discrete inputs, holding/input registers (`0x01`–`0x10`, `0x17`, `0x2B`), exception codes (`>= 0x80`), and framing anomalies. |
-| **Siemens S7comm (`TCP/102`)** | Unwraps RFC 1006 TPKT, ISO 8073 COTP (`CR/CC/DT`), and S7 (`0x32`) headers to identify variable writes (`0x05`), program downloads (`0x1A`/`0x1B`), and CPU state commands (`0x28`, `0x29`). |
-| **MITRE ATT&CK for ICS Policy** | Evaluates allowlisted Engineering Workstation (EWS) IPs and safety-critical register bands, mapping findings to `T0855`, `T0836`, `T0816`, `T0843`, and `T0831`. |
-| **CI & SIEM Integration** | Supports `--strict` non-zero exit gating (exit code `2` on `HIGH`/`CRITICAL` alerts) and structured JSON export (`--json`). |
+| Native PCAP Reader | Parses libpcap global and packet headers (`Ethernet II -> IPv4 -> TCP`) in pure C++20 with no `libpcap` headers required. |
+| Modbus TCP (`TCP/502`) | Checks MBAP protocol IDs and frame lengths, decodes function codes (`0x01`–`0x10`, `0x17`, `0x2B`, exceptions `>= 0x80`), and flags malformed framing. |
+| Siemens S7comm (`TCP/102`) | Unwraps RFC 1006 TPKT, ISO 8073 COTP (`CR/CC/DT`), and S7 (`0x32`) headers to detect variable writes (`0x05`), block downloads (`0x1A`/`0x1B`), and CPU control/STOP commands (`0x28`, `0x29`). |
+| MITRE ATT&CK for ICS | Maps unauthorized writes (`T0855`), safety-register edits (`T0836`), PLC STOP commands (`T0816`), program downloads (`T0843`), and malformed frames (`T0831`). |
+| CI & SIEM Export | Emits structured JSON via `--json` and exits with code `2` under `--strict` whenever a `HIGH` or `CRITICAL` alert fires. |
 
 ---
 
-## Prerequisites & Build
+## Build
 
-- **Compiler**: Any C++20-compliant compiler (`g++ >= 10` or `clang++ >= 12`)
-- **Optional**: Python 3.8+ for generating synthetic laboratory PCAP fixtures (`tools/generate_sample_pcap.py`)
+Requires a C++20 compiler (`g++ >= 10` or `clang++ >= 12`). Python 3.8+ is optional for generating synthetic lab captures via `tools/generate_sample_pcap.py`.
 
 ```bash
 git clone https://github.com/AmirMA-git/ics-packet-guard.git
@@ -63,17 +62,19 @@ cd ics-packet-guard
 make
 ```
 
+A multi-stage Alpine container build is also included in `Dockerfile`.
+
 ---
 
-## Usage Guide
+## Usage
 
-### 1. Run Built-in Protocol & Policy Self-Tests
+Run the built-in protocol and policy self-test:
 
 ```bash
 ./ot-sentinel --self-test
 ```
 
-### 2. Generate a Synthetic Lab Capture & Inspect It
+Generate a synthetic substation capture and inspect it:
 
 ```bash
 python3 tools/generate_sample_pcap.py samples/substation_modbus_s7.pcap
@@ -87,48 +88,47 @@ python3 tools/generate_sample_pcap.py samples/substation_modbus_s7.pcap
   --strict
 ```
 
-### CLI Options Reference
+### CLI Flags
 
 | Flag | Default | Description |
 | :--- | :--- | :--- |
 | `--pcap <path>` | *(required)* | Input libpcap capture file (`.pcap`). |
-| `--allow-src <ip>` | *(empty)* | Authorized Engineering Workstation IP address (repeatable). |
-| `--safety-min <addr>` | `40001` | Start of protected safety-critical Modbus register range. |
-| `--safety-max <addr>` | `40050` | End of protected safety-critical Modbus register range. |
-| `--json <path>` | *(none)* | Write structured JSON telemetry for SIEM pipelines or the HMI console. |
-| `--strict` | `false` | Return exit code `2` if any `HIGH` or `CRITICAL` policy alert is triggered. |
-| `--self-test` | `false` | Execute built-in Modbus TCP, S7comm, and MITRE ICS verification tests. |
+| `--allow-src <ip>` | *(empty)* | Authorized Engineering Workstation IP (repeatable). |
+| `--safety-min <addr>` | `40001` | Start of protected safety-critical Modbus register band. |
+| `--safety-max <addr>` | `40050` | End of protected safety-critical Modbus register band. |
+| `--json <path>` | *(none)* | Output path for JSON telemetry. |
+| `--strict` | `false` | Exit with code `2` if any `HIGH` or `CRITICAL` alert triggers. |
+| `--self-test` | `false` | Run built-in Modbus TCP, S7comm, and MITRE ICS assertions. |
 
-### Opening the Offline SCADA HMI
+### Viewing the Offline HMI
 
 ```bash
 python3 -m http.server 8080 --directory hmi
 ```
 
-Open `http://127.0.0.1:8080/` and click **LOAD TELEMETRY JSON** to inspect any capture report generated by the CLI.
+Open `http://127.0.0.1:8080/` and use **LOAD TELEMETRY JSON** to inspect any capture report.
 
 ---
 
-## Repository Structure
+## Repository Layout
 
 ```text
 ics-packet-guard/
-├── include/ics_protocols.hpp       # Protocol models, policy config, and public API
-├── src/ics_protocols.cpp           # PCAP, Modbus TCP, S7comm dissectors & MITRE engine
-├── src/main.cpp                    # CLI entrypoint and built-in self-test harness
-├── tools/generate_sample_pcap.py   # Synthetic substation PCAP fixture generator
-├── hmi/                            # Offline Siemens-inspired SCADA telemetry console
-├── docs/                           # Architecture SVG and rendered HMI preview
+├── include/ics_protocols.hpp       # Protocol structs, policy config, public API
+├── src/ics_protocols.cpp           # PCAP, Modbus TCP, S7comm parsers & rule engine
+├── src/main.cpp                    # CLI entrypoint and self-test suite
+├── tools/generate_sample_pcap.py   # Synthetic substation PCAP generator
+├── hmi/                            # Offline SCADA telemetry console
+├── docs/                           # Architecture SVG, CLI preview, HMI screenshot
+├── Dockerfile                      # Multi-stage Alpine build
 ├── Makefile                        # Build, test, and demo targets
-└── .github/workflows/ci.yml        # Automated C++20 build & regression pipeline
+└── .github/workflows/ci.yml        # Automated C++20 CI pipeline
 ```
 
 ---
 
-## Responsible Use & Legal Notice
+## Responsible Use & License
 
-This software is published strictly for **authorized defensive OT/ICS monitoring, security auditing, and controlled laboratory research**. Any individual or organization using this software bears **sole legal, operational, and financial responsibility** for ensuring proper authorization and compliance with applicable laws; the author accepts zero liability for unauthorized use or operational damage. See [LEGAL_NOTICE.md](LEGAL_NOTICE.md).
+Published strictly for authorized defensive OT/ICS monitoring, security auditing, and controlled lab research. Users are solely responsible for authorization and legal compliance; the author accepts no liability for unauthorized use or operational damage. See [LEGAL_NOTICE.md](LEGAL_NOTICE.md) and [SECURITY.md](SECURITY.md).
 
-## License
-
-Released under the [MIT License](LICENSE). Maintained by [Amir M. Alimadadi](https://am-alimadadi.com).
+MIT License. See [LICENSE](LICENSE). Maintained by [Amir M. Alimadadi](https://am-alimadadi.com).
